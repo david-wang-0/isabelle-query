@@ -62,7 +62,7 @@ object Query_Quick_Open {
     val index =
       for {
         buffer <- Option(view).flatMap(v => Option(v.getBuffer))
-        file <- JEdit_Lib.buffer_file(buffer)
+        file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer))
         index <- Query_Index.for_file(file.toPath)
       } yield index
 
@@ -159,7 +159,7 @@ class Query_Quick_Open private[jedit_query] (view: View, index: Query_Index) {
 
   /* Coalescing, so holding a key down does not schedule one full scan per
      repeat.  `Delay.last` is Isabelle's own, GUI-flavoured. */
-  private val delay: Delay = Delay.last(Time.seconds(0.05), gui = true) { refilter() }
+  private val delay: Delay = GUI.Delay.last(Time.seconds(0.05)) { refilter() }
 
   field.getDocument.addDocumentListener(new DocumentListener {
     def insertUpdate(e: DocumentEvent): Unit = delay.invoke()

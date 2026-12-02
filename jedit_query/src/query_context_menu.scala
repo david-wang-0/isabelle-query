@@ -166,7 +166,7 @@ object Query_Context_Menu {
   private def site_items(s: Subject): List[JMenuItem] = {
     val snapshot =
       for {
-        file <- JEdit_Lib.buffer_file(s.buffer)
+        file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(s.buffer))
         index <- Query_Index.for_file(file.toPath)
         snapshot <- index.snapshot
       } yield snapshot

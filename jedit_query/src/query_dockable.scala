@@ -158,7 +158,7 @@ object Query_Dockable {
     for {
       buffer <- JEdit_Lib.jedit_buffers()
       if buffer.isDirty && !buffer.isLoading
-      file <- JEdit_Lib.buffer_file(buffer)
+      file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer))
       if file.getName.endsWith(".thy")
     } {
       val path =
@@ -800,8 +800,8 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
 
   def update_navigation(): Unit = {
     GUI_Thread.require {}
-    back_button.setEnabled(Query_Navigate.can_backward)
-    forward_button.setEnabled(Query_Navigate.can_forward)
+    back_button.setEnabled(Query_Navigate.can_backward(view))
+    forward_button.setEnabled(Query_Navigate.can_forward(view))
     back_button.setToolTipText(Query_Navigate.back_tip)
     forward_button.setToolTipText(Query_Navigate.forward_tip)
   }
@@ -853,7 +853,7 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
   private def current_snapshot: Option[Query_Index.Snapshot] =
     for {
       buffer <- Option(view.getBuffer)
-      file <- JEdit_Lib.buffer_file(buffer)
+      file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer))
       index <- Query_Index.for_file(file.toPath)
       snapshot <- index.snapshot
     } yield snapshot
@@ -883,7 +883,7 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
   /* Coalesced exactly as go-to-symbol coalesces: holding a key down must not
      schedule one full scan per repeat. */
   private val completion_delay: Delay =
-    Delay.last(Time.seconds(0.05), gui = true) { show_completion() }
+    GUI.Delay.last(Time.seconds(0.05)) { show_completion() }
 
   name_field.getDocument.addDocumentListener(new DocumentListener {
     def insertUpdate(e: DocumentEvent): Unit = completion_delay.invoke()
@@ -1060,7 +1060,7 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
       case None =>
         for {
           buffer <- Option(view.getBuffer)
-          file <- JEdit_Lib.buffer_file(buffer)
+          file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer))
           index <- Query_Index.for_file(file.toPath)
         } {
           index.invalidate()
@@ -1073,7 +1073,7 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
     kind: Query_Search.Result_Kind
   ): Unit = {
     GUI_Thread.require {}
-    JEdit_Lib.buffer_file(buffer) match {
+    JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer)) match {
       case Some(file) => run(Request(file.toPath, name, external, kind))
       case None => set_caption("not a file buffer -- nothing to search")
     }
@@ -1210,7 +1210,7 @@ class Query_Dockable(view: View, position: String) extends Dockable(view, positi
     Query_Dockable.register(view, this)
     update_navigation()
     set_caption(
-      Option(view.getBuffer).flatMap(JEdit_Lib.buffer_file)
+      Option(view.getBuffer).flatMap(b => JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(b)))
         .flatMap(f => Query_Index.for_file(f.toPath)) match {
           case Some(index) => status(index)
           case None => "right-click an identifier in a theory, or use Find Usages"

@@ -137,7 +137,7 @@ object Query_Actions {
     GUI_Thread.require {}
     for {
       buffer <- Option(view).map(_.getBuffer)
-      file <- JEdit_Lib.buffer_file(buffer)
+      file <- JEdit_Lib.get_local_file(JEdit_Lib.buffer_name(buffer))
       index <- Query_Index.for_file(file.toPath)
     } index.invalidate()
     Query_Dockable.show(view).foreach(_.refresh())

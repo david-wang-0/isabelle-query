@@ -2,7 +2,7 @@
 
 Jumping from a result to the source, and the gesture table that decides where.
 
-Every policy funnels through Isabelle's own `PIDE.editor.goto_file`, which is
+Every policy funnels through Isabelle's own `JEdit_Editor.goto_file`, which is
 the one entry point that (a) opens the file if it is not open, (b) waits for
 the load before moving the caret — the `runAfterIoTasks` handshake that a bare
 `jEdit.openFile` + `setCaretPosition` gets wrong — and (c) records the
@@ -25,7 +25,7 @@ import scala.language.unsafeNulls
 
 
 import isabelle.*
-import isabelle.jedit.PIDE
+import isabelle.jedit.{JEdit_Editor, PIDE}
 
 import java.awt.event.{InputEvent, MouseEvent}
 import java.nio.file.{Path => JPath}
@@ -145,7 +145,7 @@ object Query_Editor {
         }
 
       if (pide_ready) {
-        PIDE.editor.goto_file(target, name, line = (line - 1) max 0, focus = true)
+        JEdit_Editor.goto_file(JEdit_Editor.Context(target), name, line = (line - 1) max 0, focus = true)
       }
       else {
         /* Before the Isabelle plugin is up there is no navigator and no

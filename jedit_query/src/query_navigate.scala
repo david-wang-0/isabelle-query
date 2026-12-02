@@ -8,7 +8,7 @@ There is nothing to implement here and that is the finding, not a shortcut:
 a `BufferListener` per open buffer that re-maps stored offsets as the user
 types before them.  `Main_Plugin` feeds it from `EditPaneUpdate.PositionChanging`,
 so EVERY jump lands in it: a ctrl-click hyperlink, a goto-line, a HyperSearch
-result — and, because P5's jump goes through `PIDE.editor.goto_file`, a Project
+result — and, because P5's jump goes through `JEdit_Editor.goto_file`, a Project
 Query result too.
 
 What is missing is only the affordance.  Isabelle registers the actions
@@ -36,21 +36,28 @@ import org.gjt.sp.jedit.View
 
 
 object Query_Navigate {
-  /* `PIDE.plugin` ERRORS when the plugin is not up, and `plugin.navigator` is
-     a `val` on an instance that may still be constructing.  Both are wrapped:
-     this is read from a button's enabled-state update, which runs on every
-     caret move. */
-  def navigator: Option[Isabelle_Navigator] =
-    try PIDE.get_plugin.flatMap(p => Option(p.navigator))
-    catch { case _: Throwable => None }
+  /* Isabelle2026: the navigator is per editor view (`Isabelle_Navigator.get`),
+     no longer a `val` of the plugin.  `PIDE.get_plugin` is `None` while the
+     plugin is not up; `Isabelle_Navigator.get` then still answers (with the
+     inert `Isabelle_Navigator.none`), but we report the plugin as unavailable.
+     This is read from a button's enabled-state update, which runs on every
+     caret move, on the GUI thread. */
+  def available: Boolean =
+    try PIDE.get_plugin.isDefined
+    catch { case _: Throwable => false }
 
-  def available: Boolean = navigator.isDefined
+  def navigator(view: View): Option[Isabelle_Navigator] =
+    if (!available || view == null) None
+    else {
+      try Some(Isabelle_Navigator.get(view))
+      catch { case _: Throwable => None }
+    }
 
   /* `History.top` is `Pos.none` when the stack is empty and `push` never
      pushes an undefined position, so "there is somewhere to go" is exactly
      "the top position is defined" — without reaching into private state. */
-  def can_backward: Boolean = navigator.exists(_.current.defined)
-  def can_forward: Boolean = navigator.exists(_.recurrent.defined)
+  def can_backward(view: View): Boolean = navigator(view).exists(_.current.defined)
+  def can_forward(view: View): Boolean = navigator(view).exists(_.recurrent.defined)
 
   private val unavailable =
     "no jump history yet -- the Isabelle plugin is not up"
@@ -59,7 +66,7 @@ object Query_Navigate {
     body: Isabelle_Navigator => Unit
   ): Unit = {
     GUI_Thread.require {}
-    navigator match {
+    navigator(view) match {
       case None => Query_Options.status(unavailable)
       case Some(nav) =>
         if (ready) body(nav)
@@ -68,10 +75,10 @@ object Query_Navigate {
   }
 
   def backward(view: View): Unit =
-    go(view, "back", can_backward, _.backward(view))
+    go(view, "back", can_backward(view), _.backward())
 
   def forward(view: View): Unit =
-    go(view, "forward", can_forward, _.forward(view))
+    go(view, "forward", can_forward(view), _.forward())
 
 
   /* Button captions.  Written as code points for the same reason

@@ -149,7 +149,7 @@ object Query_Peek {
         buffer <- Query_Context_Menu.buffer_of(text_area)
         if Query_Context_Menu.is_theory(buffer)
         word <- Query_Context_Menu.word_at(buffer, offset)
-        file <- isabelle.jedit.JEdit_Lib.buffer_file(buffer)
+        file <- isabelle.jedit.JEdit_Lib.get_local_file(isabelle.jedit.JEdit_Lib.buffer_name(buffer))
       } yield (word.base, file.toPath)
 
     target match {
@@ -202,14 +202,15 @@ object Query_Peek {
         val loc =
           if (origin == null) new Point(0, 0)
           else SwingUtilities.convertPoint(origin, point, layered)
-        val screen = GUI.screen_location(layered, loc)
-        val size = {
+        val popup_size = {
           val want = panel.getPreferredSize
           val w_max = layered.getWidth max 1
           val h_max = ((layered.getHeight * 2) / 3) max 1
           new Dimension(want.width min w_max, want.height min h_max)
         }
-        val popup = new Popup(layered, panel, screen.relative(layered, size), size)
+        /* Isabelle2026: `Popup` is abstract over its size and places itself
+           relative to the screen location of `loc`. */
+        val popup = new Popup(layered, panel, loc) { def size: Dimension = popup_size }
         active = Some((popup, panel))
         popup.show
         panel.focus()
