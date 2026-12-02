@@ -1,8 +1,9 @@
-title = Isabelle Query tools for PIDE MCP
+title = Isabelle Query tools for PIDE AI
 module = $ISABELLE_PIDE_MCP_QUERY_JAR
 requirements = \
   env:ISABELLE_SCALA_JAR \
   env:ISABELLE_QUERY_JAR \
+  env:ISABELLE_PIDE_AI_JAR \
   env:ISABELLE_PIDE_MCP_JAR
 sources = \
   src/query_mcp_tool.scala \

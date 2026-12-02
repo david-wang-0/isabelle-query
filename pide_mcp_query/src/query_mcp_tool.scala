@@ -1,13 +1,17 @@
 /*  Title:      pide_mcp_query/src/query_mcp_tool.scala
 
-Offer the query engine as one optional PIDE MCP tool.  The engine owns the
+Offer the query engine as one optional PIDE AI tool (served by `isabelle pide_ai`
+and `isabelle pide_mcp`).  The engine owns the
 warm cache; this adapter owns only the MCP request/response boundary.
 */
 
 package isabelle.query.pide_mcp
 
+import scala.language.unsafeNulls
+
 import isabelle.*
-import isabelle.pide.mcp.{JSON_Object, PIDE_MCP_Sessions, PIDE_MCP_Tool, PIDE_MCP_Tool_Result, PIDE_MCP_Tools, Result}
+import isabelle.pide.ai.{JSON_Object, PIDE_AI_Client_Context, PIDE_AI_Progress, PIDE_AI_Server,
+  PIDE_AI_Tool, PIDE_AI_Tool_Result, PIDE_AI_Tools}
 import isabelle.query.{CLI, Discovery, Query_Server}
 
 import java.nio.file.{Path => JPath, Paths}
@@ -60,23 +64,27 @@ object Query_MCP_Tool {
             case List(root) => root
             case Nil =>
               throw new CLI.Usage_Error(
-                "PIDE MCP query has no session directory; pass -R/--root")
+                "PIDE query has no session directory; pass -R/--root")
             case roots =>
               throw new CLI.Usage_Error(
-                s"PIDE MCP query has ${roots.length} session directories; " +
+                s"PIDE query has ${roots.length} session directories; " +
                   "pass -R/--root to choose one")
           }
       }
     }
 
-  def handle(args: JSON.Object.T, session_dirs: List[Path] = Nil): Exn.Result[JSON.T] =
+  def handle(
+    args: JSON.Object.T,
+    session_dirs: List[Path] = Nil,
+    cwd: Option[Path] = None
+  ): Exn.Result[JSON.T] =
     Exn.capture {
       val argv = request_argv(args)
       val env = request_env(args)
       val result =
         Query_Server.run(
           argv = argv,
-          cwd = None,
+          cwd = cwd.map(_.implode),
           env_root = None,
           env = env,
           limit = Query_Server.default_limit,
@@ -120,26 +128,29 @@ object Query_MCP_Tool {
 }
 
 
-class Query_MCP_Tool extends PIDE_MCP_Tool("query") {
+class Query_MCP_Tool extends PIDE_AI_Tool("query") with PIDE_AI_Tool.Read_Only {
   def description: String =
     "Query Isabelle/Isar source across a project using the `isabelle query` CLI grammar. " +
       "Pass argv without the executable or `query`; use -h for commands and options. " +
-      "Without -R/--root, one canonical directory across running PIDE MCP sessions is used; zero or " +
-      "multiple directories require a root. Relative paths use the MCP process working " +
-      "directory. CLI stdin input is unavailable; pass a file path instead. Returns one " +
+      "Without -R/--root, one canonical directory across running PIDE sessions is used; zero or " +
+      "multiple directories require a root. Relative paths use the client's working " +
+      "directory (else the server's). CLI stdin input is unavailable; pass a file path instead. Returns one " +
       "object containing exit, stdout, and stderr."
 
   def input_schema: JSON.Object.T = Query_MCP_Tool.schema
 
-  override def handle(
-    sessions: PIDE_MCP_Sessions,
+  def handle(
+    server: PIDE_AI_Server,
     args: JSON.Object.T,
-    progress: Progress
-  ): PIDE_MCP_Tool_Result =
-    PIDE_MCP_Tool_Result.result {
-      Exn.release(Query_MCP_Tool.handle(args, Result.release(sessions.running_sessions(None)).flatMap(_.dirs)))
+    progress: PIDE_AI_Progress,
+    context: PIDE_AI_Client_Context
+  ): PIDE_AI_Tool_Result =
+    PIDE_AI_Tool_Result.result {
+      Exn.release(Query_MCP_Tool.handle(args,
+        session_dirs = server.sessions.running_sessions(None).flatMap(_.dirs),
+        cwd = context.cwd))
     }
 }
 
 
-class Query_MCP_Tools extends PIDE_MCP_Tools(new Query_MCP_Tool)
+class Query_MCP_Tools extends PIDE_AI_Tools(new Query_MCP_Tool)
