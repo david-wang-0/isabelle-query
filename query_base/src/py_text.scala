@@ -20,6 +20,8 @@ Named once, here, so no scanner above has to remember them.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import java.util.regex.{Matcher, Pattern}
 

@@ -21,6 +21,8 @@ handling is plugin shutdown.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.GUI_Thread
 import isabelle.query.Query_Host

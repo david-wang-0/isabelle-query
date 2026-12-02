@@ -25,6 +25,8 @@ family (syntax-aware) can never drift on what a token means.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

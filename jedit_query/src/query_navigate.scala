@@ -26,6 +26,8 @@ status line instead of throwing out of an action handler.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.{Isabelle_Navigator, PIDE}

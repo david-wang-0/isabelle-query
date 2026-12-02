@@ -20,6 +20,8 @@ classified, the order the closure is walked in) reproduces the semantics of the
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

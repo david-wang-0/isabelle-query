@@ -28,6 +28,8 @@ Both scans need the grammar written down, so the rails from Isabelle's own
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

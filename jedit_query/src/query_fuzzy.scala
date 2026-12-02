@@ -28,6 +28,8 @@ total and the same on every run.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import scala.collection.mutable
 

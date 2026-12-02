@@ -29,6 +29,8 @@ which is indistinguishable from the setting having no effect.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.PIDE

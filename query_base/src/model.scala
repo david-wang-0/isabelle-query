@@ -21,6 +21,8 @@ switches view and changes nothing else about itself.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

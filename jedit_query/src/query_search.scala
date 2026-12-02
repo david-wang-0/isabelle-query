@@ -32,6 +32,8 @@ hit looks like.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.query.{Commands, Entry, Namespace, Render, Sites, Theory_Section,
   Usage}

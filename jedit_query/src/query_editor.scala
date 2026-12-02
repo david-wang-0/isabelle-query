@@ -21,6 +21,8 @@ click): double-click opens in the active pane, shift-click opens a new pane.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.PIDE

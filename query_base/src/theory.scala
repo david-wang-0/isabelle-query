@@ -13,6 +13,8 @@ is the boundary the entry ABOVE ends at.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

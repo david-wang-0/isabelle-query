@@ -29,6 +29,8 @@ Two decisions, and this file exists so both are testable without a display:
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.query.Sites
 

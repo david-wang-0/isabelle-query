@@ -17,6 +17,8 @@ terminal, and only the top level knows when the buffer is empty.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import java.io.{BufferedWriter, FileDescriptor, FileOutputStream, IOException,
   OutputStreamWriter, Writer}

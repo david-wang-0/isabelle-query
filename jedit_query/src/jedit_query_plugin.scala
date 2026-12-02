@@ -17,6 +17,8 @@ is loaded when the classpath is initialised.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

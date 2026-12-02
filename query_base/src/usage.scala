@@ -21,6 +21,8 @@ Two graphs, deliberately kept apart because the difference is the point:
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

@@ -45,6 +45,8 @@ the tree off the EDT.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.{Dockable, JEdit_Lib}

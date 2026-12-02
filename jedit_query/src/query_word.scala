@@ -25,6 +25,8 @@ the entry table holds it, whatever the buffer's encoding does to it.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.query.{Commands, Py}

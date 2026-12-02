@@ -11,6 +11,8 @@ it.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.JEdit_Lib

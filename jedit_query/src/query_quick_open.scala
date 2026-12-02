@@ -19,6 +19,8 @@ dialog and ENTER in the results tree do the same configurable thing.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.JEdit_Lib

@@ -12,6 +12,8 @@ user-facing interface.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

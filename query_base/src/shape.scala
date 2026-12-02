@@ -34,6 +34,8 @@ the CLI: this file is pure computation, testable against hand-computed values.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

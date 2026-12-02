@@ -28,6 +28,8 @@ anything else rather than guessing.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

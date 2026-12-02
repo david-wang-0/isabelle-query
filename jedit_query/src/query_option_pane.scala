@@ -21,6 +21,8 @@ pane says so rather than showing a value that is not in force.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import java.awt.Component
 

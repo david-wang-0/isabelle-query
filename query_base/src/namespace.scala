@@ -37,6 +37,8 @@ union).  GENERATED CONTENT — regenerate there, not here.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 object Namespace {
   /* Pure image proof methods (`ML_process -l Pure`) — 37. */

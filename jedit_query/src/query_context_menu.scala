@@ -51,6 +51,8 @@ two front doors say the same words about the same verbs.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.jedit.JEdit_Lib

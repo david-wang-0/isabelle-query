@@ -21,6 +21,8 @@ GENERATED CONTENT — regenerate in the reference implementation, not here.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 object Shape_Data {
   /* 73 names. */

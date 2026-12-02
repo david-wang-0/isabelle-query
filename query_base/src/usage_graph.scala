@@ -28,6 +28,8 @@ per-theory structures rather than a materialised cross product.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

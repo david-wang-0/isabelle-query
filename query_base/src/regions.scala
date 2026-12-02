@@ -46,6 +46,8 @@ rather than part of the term.  The lexer cannot see it — the term is one token
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

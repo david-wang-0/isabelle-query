@@ -27,6 +27,8 @@ first.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.query.{Commands, Discovery, Render}

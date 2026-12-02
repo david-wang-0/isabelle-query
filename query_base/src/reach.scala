@@ -54,6 +54,8 @@ alike, with nothing to rebind per request.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

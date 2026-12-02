@@ -15,6 +15,8 @@ grammar, and the proof-block drill-down behind `enclosing`.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

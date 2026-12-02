@@ -1,5 +1,7 @@
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 import isabelle._
 
 object Query_Server_Main {

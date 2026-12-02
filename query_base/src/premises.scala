@@ -34,6 +34,8 @@ conclusions, and `...` tokenises as a word, so `"A ⟹ B" ...` has two.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import java.util.regex.Pattern
 

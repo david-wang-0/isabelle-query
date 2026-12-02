@@ -15,6 +15,8 @@ output IS the interface, so the shapes here are transcriptions, not choices.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

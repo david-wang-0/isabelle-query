@@ -49,6 +49,8 @@ silently under-reports is worse than one that says it will not answer.
 
 package isabelle.jedit_query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 import isabelle.query.{CLI, Discovery, Entry, Namespace, Out, Render, Theory,

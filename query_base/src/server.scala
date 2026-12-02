@@ -79,6 +79,8 @@ caller may send, so the check costs no extra round trip.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 

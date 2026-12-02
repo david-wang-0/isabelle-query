@@ -7,6 +7,8 @@ or probing/pruning foreign registry rows. Service construction stays inert.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 import isabelle.*
 import scala.util.control.NonFatal
 

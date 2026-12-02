@@ -49,6 +49,8 @@ proof would make a whole-project scan quadratic in theory length.
 
 package isabelle.query
 
+import scala.language.unsafeNulls
+
 
 import isabelle.*
 
